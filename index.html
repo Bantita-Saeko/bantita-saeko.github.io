@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bantita Saeko — Junior Software Tester | QA</title>
+<meta name="description" content="Resume of Bantita Saeko, Junior Software Tester / QA. Manual and automated testing, test case design, clear defect reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+:root {
+  --bg-shell: #F5F5F5;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F1F1;
+  --bg-muted-2: #EBEBEB;
+  --muted-fade-start: min(70%, 100% - 56px);
+  --bg-muted-fade: linear-gradient(180deg, rgba(241,241,241,1) var(--muted-fade-start), rgba(241,241,241,0.987) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.067), rgba(241,241,241,0.951) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.133), rgba(241,241,241,0.896) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.200), rgba(241,241,241,0.825) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.267), rgba(241,241,241,0.741) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.333), rgba(241,241,241,0.648) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.400), rgba(241,241,241,0.55) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.467), rgba(241,241,241,0.45) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.533), rgba(241,241,241,0.352) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.600), rgba(241,241,241,0.259) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.667), rgba(241,241,241,0.175) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.733), rgba(241,241,241,0.104) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.800), rgba(241,241,241,0.049) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.867), rgba(241,241,241,0.013) calc(var(--muted-fade-start) + (100% - var(--muted-fade-start)) * 0.933), rgba(241,241,241,0) 100%);
+  --text-primary: #171717;
+  --text-heading-soft: #2B313B;
+  --text-secondary: #737373;
+  --text-tertiary: #A3A3A3;
+  --border: #E5E5E5;
+  --btn-primary-bg: #262626;
+  --online: #16A34A;
+  --r-pill: 9999px;
+  --r-card-lg: 24px;
+  --r-card: 16px;
+  --r-md: 12px;
+  --shadow-xs: 0 2px 4px rgba(16,24,40,.05);
+  --font-sans: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--font-sans); background: var(--bg-surface); color: var(--text-primary); font-size: 15px; line-height: 1.55; padding: 24px 16px 64px; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; border-radius: 6px; }
+iconify-icon { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; }
+
+.page { width: min(1120px, 100%); margin: 0 auto; padding: 8px 24px; position: relative; animation: rise .6s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* Toolbar: language + print */
+.toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 8px; position: relative; z-index: 1; }
+.langs { display: inline-flex; gap: 2px; padding: 3px; background: var(--bg-muted); border-radius: var(--r-pill); }
+.langs button, .btn { font: 500 14px/1 var(--font-sans); border: 0; cursor: pointer; border-radius: var(--r-pill); transition: background .15s var(--ease), color .15s var(--ease), transform .15s var(--ease); }
+.langs button { background: transparent; color: var(--text-secondary); padding: 8px 14px; }
+.langs button:hover { color: var(--text-primary); }
+.langs button[aria-pressed="true"] { background: var(--text-primary); color: #fff; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--text-primary); border: 1px solid var(--border); padding: 10px 16px; }
+.btn:hover { background: var(--bg-muted); }
+.btn:active, .langs button:active { transform: scale(.98); }
+.btn iconify-icon { font-size: 18px; }
+
+/* Header */
+.hero { position: relative; display: flex; align-items: center; gap: 28px; padding: 8px 0 28px; }
+.hero::before { /* dot-grid texture, fading out radially */
+  content: ""; position: absolute; top: -160px; bottom: -80px; left: 20%; right: calc(50% - 50vw); /* free to spread to the window edge */
+  background-image: radial-gradient(#D4D4D4 1px, transparent 1.2px); background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse at 65% 45%, #000 0%, transparent 62%);
+          mask-image: radial-gradient(ellipse at 65% 45%, #000 0%, transparent 62%);
+  pointer-events: none;
+}
+.avatar { position: relative; flex-shrink: 0; }
+.avatar img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; background: var(--bg-muted); display: block; box-shadow: var(--shadow-xs); }
+.avatar .dot { position: absolute; right: 6px; bottom: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--online); border: 3px solid #fff; }
+.who { position: relative; flex: 1; min-width: 0; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--text-secondary); background: var(--bg-muted); border-radius: var(--r-pill); padding: 4px 12px 4px 10px; margin-bottom: 8px; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--online); }
+h1 { font-size: 46px; line-height: 56px; font-weight: 400; letter-spacing: -0.6px; color: var(--text-heading-soft); }
+h1 b { font-weight: 600; color: var(--text-primary); }
+.role { font-size: 19px; line-height: 28px; color: var(--text-secondary); }
+.role span { color: var(--text-tertiary); }
+.doodle { position: absolute; right: 8px; top: 0; width: 110px; height: 84px; color: var(--text-primary); }
+.contacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--border); background: #fff; font-size: 14px; white-space: nowrap; transition: background .15s var(--ease); }
+.chip iconify-icon { font-size: 18px; color: var(--text-secondary); }
+a.chip:hover { background: var(--bg-muted); }
+
+/* Body grid */
+.grid { display: grid; grid-template-columns: minmax(62mm, 28%) 1fr; gap: 28px; }
+aside { background: var(--bg-muted-fade); border-radius: var(--r-card-lg); padding: 22px 20px 36px; align-self: start; }
+main { min-width: 0; }
+.sec { margin-bottom: 28px; }
+.sec:last-child { margin-bottom: 0; }
+.sec-title { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 26px; font-weight: 600; margin-bottom: 14px; }
+.sec-title .ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-md); background: var(--bg-muted); font-size: 24px; flex-shrink: 0; }
+aside .sec-title .ico { background: #fff; box-shadow: var(--shadow-xs); }
+.sec-title::after { content: ""; flex: 1; height: 1px; background: var(--border); margin-left: 4px; }
+aside .sec-title::after { display: none; }
+.lead { font-size: 16px; line-height: 26px; color: var(--text-secondary); }
+.cap { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+
+/* Skills */
+.skill-group { margin-bottom: 14px; }
+.skill-group:last-child { margin-bottom: 0; }
+.skill { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14.5px; line-height: 26px; }
+.lvl { display: inline-flex; gap: 4px; }
+.lvl i { width: 7px; height: 7px; border-radius: 50%; background: #D4D4D4; }
+.lvl i.on { background: var(--text-primary); }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-tertiary); margin-top: 12px; }
+.legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 13px; line-height: 28px; padding: 0 11px; border-radius: var(--r-pill); background: #fff; }
+.soft { display: grid; gap: 8px; }
+.soft-item { background: #fff; border-radius: var(--r-md); padding: 10px 12px; box-shadow: var(--shadow-xs); }
+.soft-item b { display: block; font-size: 14.5px; font-weight: 600; }
+.soft-item p { font-size: 13px; line-height: 19px; color: var(--text-secondary); }
+
+/* Timeline entries */
+.entry { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
+.entry + .entry { margin-top: 14px; }
+.entry h3 { font-size: 17px; line-height: 24px; font-weight: 600; }
+.entry .org { font-size: 15px; color: var(--text-secondary); }
+.when { font-size: 13px; font-weight: 500; color: var(--text-secondary); background: var(--bg-muted); border-radius: 8px; padding: 3px 10px; height: fit-content; white-space: nowrap; }
+.when.now { background: var(--text-primary); color: #fff; }
+.entry ul { grid-column: 1 / -1; list-style: none; margin-top: 6px; display: grid; gap: 4px; }
+.entry li { position: relative; padding-left: 16px; }
+.entry li::before { content: "✦"; position: absolute; left: 0; top: 1px; font-size: 10px; color: var(--text-tertiary); }
+.gpa { font-weight: 600; color: var(--text-primary); }
+
+/* Project cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.proj { background: var(--bg-muted-fade); border-radius: var(--r-card); padding: 14px 16px 18px; display: flex; flex-direction: column; }
+.proj h3, .work h3 { font-size: 16px; line-height: 22px; font-weight: 600; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.proj h3 a, .work h3 a { display: inline-flex; color: var(--text-secondary); font-size: 17px; padding-top: 2px; }
+.proj h3 a:hover, .work h3 a:hover { color: var(--text-primary); }
+.proj > p:not(.cap), .work p:not(.cap) { font-size: 14px; line-height: 21px; color: var(--text-secondary); margin: 4px 0 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+.tag { font-size: 12.5px; line-height: 22px; padding: 0 10px; border-radius: var(--r-pill); background: #fff; }
+a.tag:hover { background: var(--bg-muted-2); }
+.tag.muted { background: var(--bg-muted); }
+.fs-cap { margin: 12px 0 8px; }
+
+/* Design work cards (photos bring the color) */
+.work { display: flex; flex-direction: column; }
+.work .thumb { display: block; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--bg-muted); margin-bottom: 10px; }
+.work .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s var(--ease); }
+.work a.thumb:hover img { transform: scale(1.03); }
+.work p:not(.cap) { margin-bottom: 0; }
+
+/* Certificates */
+.certs { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+.certs li { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.certs li span { color: var(--text-tertiary); white-space: nowrap; font-size: 13px; }
+
+/* Footer: credits */
+.foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; line-height: 20px; color: var(--text-secondary); }
+.foot a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--border); transition: color .15s var(--ease); }
+.foot a:hover { color: var(--text-primary); text-decoration-color: currentColor; }
+
+@media screen and (max-width: 820px) {
+  body { padding: 12px 0 48px; }
+  .page { padding: 8px 18px; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+  h1 { font-size: 36px; line-height: 44px; }
+  .doodle { display: none; }
+  .grid, .cards, .certs { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .page { animation: none; } }
+/* PDF: the compact one-page A4 version (screen-only extras hidden, original small sizes) */
+@media print {
+  @page { size: A4; margin: 0; }
+  body { padding: 0; font-size: 12px; line-height: 1.45; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 8mm 11mm 6mm; animation: none; }
+  .toolbar, .no-print { display: none !important; }
+  .hero { gap: 20px; padding: 0 0 10px; }
+  .hero::before { top: -8mm; right: -11mm; bottom: 0; left: auto; width: 62%; background-size: 14px 14px; -webkit-mask-image: radial-gradient(ellipse at 75% 35%, #000 0%, transparent 68%); mask-image: radial-gradient(ellipse at 75% 35%, #000 0%, transparent 68%); }
+  .avatar img { width: 80px; height: 80px; }
+  .avatar .dot { right: 3px; bottom: 3px; width: 15px; height: 15px; }
+  .status { font-size: 11px; padding: 3px 10px 3px 8px; margin-bottom: 6px; gap: 6px; }
+  .status i { width: 6px; height: 6px; }
+  h1 { font-size: 30px; line-height: 36px; }
+  .role { font-size: 15px; line-height: 22px; }
+  .doodle { width: 92px; height: 70px; right: 2mm; top: -2mm; }
+  .contacts { gap: 5px; margin-top: 10px; }
+  .chip { height: 24px; padding: 0 10px; font-size: 11.5px; gap: 6px; }
+  .chip iconify-icon { font-size: 14px; }
+  .grid { grid-template-columns: 62mm 1fr; gap: 18px; }
+  aside { padding: 14px 14px 22px; }
+  .sec { margin-bottom: 11px; }
+  .sec-title { font-size: 13px; line-height: 18px; gap: 8px; margin-bottom: 7px; }
+  .sec-title .ico { width: 24px; height: 24px; border-radius: 8px; font-size: 14px; }
+  .lead { font-size: 12.5px; line-height: 19px; }
+  .cap { font-size: 10.5px; line-height: 14px; margin-bottom: 3px; }
+  .skill-group { margin-bottom: 8px; }
+  .skill { font-size: 12px; line-height: 19px; }
+  .lvl { gap: 3px; }
+  .lvl i { width: 6px; height: 6px; }
+  .legend { font-size: 10px; margin-top: 8px; gap: 10px; }
+  .soft { gap: 6px; }
+  .soft-item { padding: 6px 10px; }
+  .soft-item b { font-size: 12px; }
+  .soft-item p { font-size: 11px; line-height: 15px; }
+  .entry + .entry { margin-top: 8px; }
+  .entry h3 { font-size: 14px; line-height: 20px; }
+  .entry .org { font-size: 12.5px; }
+  .when { font-size: 11px; padding: 2px 8px; }
+  .entry ul { margin-top: 4px; gap: 2px; }
+  .entry li { padding-left: 14px; }
+  .entry li::before { font-size: 9px; top: 0; }
+  .cards { gap: 8px; }
+  .proj { padding: 10px 12px 12px; }
+  .proj h3 { font-size: 13px; line-height: 18px; }
+  .proj h3 a { font-size: 14px; }
+  .proj > p:not(.cap) { font-size: 11.5px; line-height: 16px; margin: 2px 0 7px; }
+  .tags { gap: 4px; }
+  .tag { font-size: 10.5px; line-height: 18px; padding: 0 8px; }
+  .certs { gap: 5px 16px; }
+  .certs li { font-size: 11.5px; line-height: 15px; padding-bottom: 5px; }
+  .certs li span { font-size: 10.5px; }
+  .fs-cap { margin: 8px 0 5px; }
+}
+</style>
+</head>
+<body>
+
+<article class="page">
+  <div class="toolbar">
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hant">繁中</button>
+    </div>
+    <button class="btn" type="button" onclick="window.print()"><iconify-icon icon="solar:printer-bold" aria-hidden="true"></iconify-icon><span data-i18n="save">Save as PDF</span></button>
+  </div>
+
+  <header class="hero">
+    <div class="avatar">
+      <img src="img/avatar.jpg" alt="Bantita Saeko">
+      <span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="who">
+      <span class="status"><i aria-hidden="true"></i><span data-i18n="status">Open to QA opportunities</span></span>
+      <h1>Bantita <b>Saeko</b></h1>
+      <p class="role"><span data-i18n="role" style="color:inherit">Junior Software Tester | QA</span> <span>· <span data-i18n="nick">Nickname: Ink</span></span></p>
+      <div class="contacts">
+        <a class="chip" href="mailto:664230019@webmail.npru.ac.th"><iconify-icon icon="solar:letter-bold" aria-hidden="true"></iconify-icon>664230019@webmail.npru.ac.th</a>
+        <a class="chip" href="tel:+66622451491"><iconify-icon icon="solar:phone-bold" aria-hidden="true"></iconify-icon>062-245-1491</a>
+        <span class="chip"><iconify-icon icon="solar:map-point-bold" aria-hidden="true"></iconify-icon><span data-i18n="location">Nakhon Pathom, Thailand</span></span>
+        <a class="chip" href="https://github.com/Bantita-Saeko" target="_blank" rel="noopener"><iconify-icon icon="solar:code-square-bold" aria-hidden="true"></iconify-icon>github.com/Bantita-Saeko ↗</a>
+        <a class="chip" href="https://bantita-saeko.github.io/Portfolio/" target="_blank" rel="noopener"><iconify-icon icon="solar:global-bold" aria-hidden="true"></iconify-icon><span data-i18n="portfolio">Portfolio</span> ↗</a>
+      </div>
+    </div>
+    <svg class="doodle" viewBox="0 0 92 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M62 8c1.2 7.5 3.4 10 11 11.4-7.4 1.6-9.6 4-11 11.6-1.3-7.6-3.7-10-11.2-11.5C58.4 18 60.8 15.6 62 8z"/>
+      <path d="M82 36c.6 3.6 1.7 4.8 5.2 5.4-3.5.8-4.6 1.9-5.2 5.5-.6-3.6-1.8-4.8-5.3-5.4 3.5-.7 4.7-1.8 5.3-5.5z"/>
+      <path d="M40 40c-6 4-12 14-22 16" stroke-dasharray="1 5"/>
+      <circle cx="47" cy="44" r="1.2" fill="currentColor"/>
+    </svg>
+  </header>
+
+  <div class="grid">
+    <aside>
+      <section class="sec">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:test-tube-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sTesting">Testing Tools &amp; Skills</span></h2>
+        <div class="skill-group">
+          <p class="cap" data-i18n="cAuto">Automation Testing</p>
+          <div class="skill">Robot Framework<span class="lvl" aria-label="Elementary"><i class="on"></i><i></i><i></i></span></div>
+          <div class="skill">Selenium WebDriver<span class="lvl" aria-label="Elementary"><i class="on"></i><i></i><i></i></span></div>
+          <div class="skill">Playwright<span class="lvl" aria-label="Basic"><i class="on"></i><i class="on"></i><i></i></span></div>
+        </div>
+        <div class="skill-group">
+          <p class="cap" data-i18n="cApi">API Testing</p>
+          <div class="skill">Postman / Newman<span class="lvl" aria-label="Elementary"><i class="on"></i><i></i><i></i></span></div>
+        </div>
+        <div class="skill-group">
+          <p class="cap" data-i18n="cPerf">Performance Testing</p>
+          <div class="skill">JMeter<span class="lvl" aria-label="Basic"><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="skill">Artillery<span class="lvl" aria-label="Elementary"><i class="on"></i><i></i><i></i></span></div>
+          <div class="skill">Google Lighthouse<span class="lvl" aria-label="Elementary"><i class="on"></i><i></i><i></i></span></div>
+        </div>
+        <div class="skill-group">
+          <p class="cap" data-i18n="cProg">Programming &amp; Data</p>
+          <div class="skill">Python<span class="lvl" aria-label="Basic"><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="skill">TypeScript<span class="lvl" aria-label="Basic"><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="skill">MySQL<span class="lvl" aria-label="Elementary"><i class="on"></i><i></i><i></i></span></div>
+        </div>
+        <div class="skill-group">
+          <p class="cap" data-i18n="cFlow">Workflow &amp; Collaboration</p>
+          <div class="skill">Git &amp; GitHub<span class="lvl" aria-label="Intermediate"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <div class="skill">Google Sheets<span class="lvl" aria-label="Intermediate"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <div class="skill">Jira Software<span class="lvl" aria-label="Basic"><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="skill">n8n<span class="lvl" aria-label="Elementary"><i class="on"></i><i></i><i></i></span></div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><span class="lvl"><i class="on"></i></span><span data-i18n="lv1">Elementary</span></span>
+          <span><span class="lvl"><i class="on"></i><i class="on"></i></span><span data-i18n="lv2">Basic</span></span>
+          <span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span><span data-i18n="lv3">Intermediate</span></span>
+        </div>
+      </section>
+
+      <section class="sec no-print">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:palette-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sOther">Web, Design &amp; Data</span></h2>
+        <div class="skill-group">
+          <p class="cap" data-i18n="cWeb">Web &amp; Programming</p>
+          <div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>Java</span><span>Bootstrap</span><span>Node.js</span><span>ActionScript</span></div>
+        </div>
+        <div class="skill-group">
+          <p class="cap" data-i18n="cDesign">Design &amp; Creative</p>
+          <div class="chips"><span>Figma</span><span>Procreate</span><span>Adobe Illustrator</span><span>Adobe Animate</span><span>Adobe Flash</span><span>Autodesk Fusion</span></div>
+        </div>
+        <div class="skill-group">
+          <p class="cap" data-i18n="cData">Data &amp; Low-code</p>
+          <div class="chips"><span>Power BI</span><span>Streamlit</span><span>scikit-learn</span><span>SAP Build Apps</span></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:heart-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sSoft">QA Soft Skills</span></h2>
+        <div class="soft">
+          <div class="soft-item"><b data-i18n="ss1t">Attention to Detail</b><p data-i18n="ss1d">Careful observation to catch bugs and unexpected cases.</p></div>
+          <div class="soft-item"><b data-i18n="ss2t">Analytical Thinking</b><p data-i18n="ss2d">Thorough analysis of test scenarios and boundary conditions.</p></div>
+          <div class="soft-item"><b data-i18n="ss3t">Effective Communication</b><p data-i18n="ss3d">Clear, actionable defect reports for developers.</p></div>
+          <div class="soft-item"><b data-i18n="ss4t">User-Centric Mindset</b><p data-i18n="ss4d">Testing with real users’ experience in mind.</p></div>
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <section class="sec">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:user-rounded-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sProfile">Profile</span></h2>
+        <p class="lead" data-i18n="about">Seeking an entry-level Software Tester / QA role. Hands-on practice in manual and automated testing, with a focus on test case design, scenario analysis, clear defect reports, and user experience.</p>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:case-minimalistic-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sExp">Experience</span></h2>
+        <div class="entry">
+          <div>
+            <h3 data-i18n="intern">Internship</h3>
+            <p class="org" data-i18n="internOrg">National Chin-Yi University of Technology · Taiwan</p>
+          </div>
+          <span class="when now" data-i18n="internWhen">Nov 2026 – Jan 2027</span>
+          <ul>
+            <li data-i18n="intern1">YOLOv7 object-detection project.</li>
+            <li data-i18n="intern2">3D modeling in Autodesk Fusion, produced with a 3D printer.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:magic-stick-3-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sQA">Projects &amp; Test Suites</span></h2>
+        <div class="cards">
+          <article class="proj">
+            <p class="cap" data-i18n="tWeb">Web Testing</p>
+            <h3>Gamification Classroom Automation <a href="https://github.com/Bantita-Saeko/gamification-test-automation" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="q1">Regression, black-box, API and load tests for teacher, student and admin flows. CI on GitHub Actions.</p>
+            <div class="tags"><span class="tag">Robot Framework</span><span class="tag">Selenium</span><span class="tag">Python</span><span class="tag">GitHub Actions</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap" data-i18n="tApi">API Testing</p>
+            <h3>Online Shop REST API Testing</h3>
+            <p data-i18n="q2">Postman collections run with Newman: status codes, payloads and edge cases.</p>
+            <div class="tags"><span class="tag">Postman</span><span class="tag">Newman</span><span class="tag">REST API</span></div>
+          </article>
+          <article class="proj no-print">
+            <p class="cap" data-i18n="tWeb">Web Testing</p>
+            <h3>Robot Framework Workshop <a href="https://github.com/Bantita-Saeko/Robot-Framework" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="q5">Keyword-driven tests for a registration page, with YAML test data and HTML reports (FutureSkill workshop).</p>
+            <div class="tags"><span class="tag">Robot Framework</span><span class="tag">Selenium</span><span class="tag">YAML</span></div>
+          </article>
+          <article class="proj no-print">
+            <p class="cap" data-i18n="tManual">Manual Testing</p>
+            <h3>QA Exam <a href="https://github.com/Bantita-Saeko/QA-Exam" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="q6">Test cases and results delivered for a QA Tester internship assessment.</p>
+            <div class="tags"><span class="tag">Test Case</span><span class="tag">Excel</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap" data-i18n="tPerf">Performance Testing</p>
+            <h3>Web Performance Audit</h3>
+            <p data-i18n="q3">Performance evaluation with Google Lighthouse, documented as a report.</p>
+            <div class="tags"><span class="tag">Lighthouse</span><span class="tag">Report</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap" data-i18n="tLoad">Load Testing</p>
+            <h3>Load Testing with Artillery</h3>
+            <p data-i18n="q4">Load scenarios in YAML and JavaScript to measure response time and latency.</p>
+            <div class="tags"><span class="tag">Artillery</span><span class="tag">YAML</span><span class="tag">JavaScript</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec no-print">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:code-square-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sDev">More Projects on GitHub</span></h2>
+        <div class="cards">
+          <article class="proj">
+            <p class="cap"><span data-i18n="kSpecial">Special Topic</span> · 2025</p>
+            <h3>LINE To-Do Reminder <a href="https://github.com/Bantita-Saeko/n8n-todolist" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="d1">Sends to-do reminders through the LINE app, automated by an n8n workflow. Node.js + Express, Firebase Hosting, MySQL on Railway.</p>
+            <div class="tags"><span class="tag">n8n</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">LINE</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap"><span data-i18n="kWebApp">Web App</span> · 2025</p>
+            <h3>Online Shop <a href="https://github.com/Bantita-Saeko/68s_OnlineShop" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="d2">PHP e-commerce site: product browsing, cart, checkout, login, and an admin portal for products, orders and users (CRUD).</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">CRUD</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap"><span data-i18n="kData">Data</span> · 2026</p>
+            <h3>Productivity &amp; Well-being Dashboard <a href="https://github.com/Bantita-Saeko/Power-BI" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="d4">Interactive Power BI dashboard on workplace productivity and well-being.</p>
+            <div class="tags"><span class="tag">Power BI</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap"><span data-i18n="kData">Data</span> · 2025</p>
+            <h3>Iris Classification <a href="https://github.com/Bantita-Saeko/Python" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="d5">Streamlit app that classifies iris flowers with a k-nearest-neighbors model.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">scikit-learn</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap"><span data-i18n="kMini">Mini Project</span> · 2026</p>
+            <h3>Gamified To-Do List <a href="https://bantita-saeko.github.io/ToDoLists/" target="_blank" rel="noopener" aria-label="Live demo (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="d3">A gamified to-do list with six collectible egg and chick characters, in a Neubrutalism style.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap"><span data-i18n="kSite">Website</span> · 2026</p>
+            <h3>QA Portfolio <a href="https://bantita-saeko.github.io/Portfolio/" target="_blank" rel="noopener" aria-label="Live site (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="d6">Multilingual QA portfolio (EN / TH / 中文) with projects, skills and certificates.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Tailwind</span><span class="tag">i18n</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap"><span data-i18n="kSite">Website</span> · 2025</p>
+            <h3>Personal Portfolio <a href="https://bantita-saeko.github.io/Resume/" target="_blank" rel="noopener" aria-label="Live site (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
+            <p data-i18n="d7">Earlier portfolio site showing UX/UI, web and creative work.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          </article>
+          <article class="proj">
+            <p class="cap"><span data-i18n="kCourse">Coursework</span> · 2024–2025</p>
+            <h3>Web &amp; PHP Labs</h3>
+            <p data-i18n="d8">Weekly labs: HTML, CSS, Bootstrap, forms, responsive layout, and PHP with MySQL.</p>
+            <div class="tags"><a class="tag muted" href="https://github.com/Bantita-Saeko/6646_WebBasic" target="_blank" rel="noopener">6646_WebBasic ↗</a><a class="tag muted" href="https://github.com/Bantita-Saeko/68_4546PHP_Basic" target="_blank" rel="noopener">68_4546PHP_Basic ↗</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec no-print">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:pen-new-round-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sDesign">Design &amp; Creative Work</span></h2>
+        <div class="cards">
+          <article class="work">
+            <a class="thumb" href="https://www.figma.com/proto/3EBS1wgC4d5uTqziBfCpyC/MiniProject-Coffee2-Shop?page-id=0%3A1&amp;node-id=29-125&amp;starting-point-node-id=29%3A98" target="_blank" rel="noopener" aria-label="Figma prototype (opens in a new tab)"><img src="https://bantita-saeko.github.io/Resume/img/App.png" alt="" loading="lazy"></a>
+            <p class="cap">UX/UI · 2025</p>
+            <h3>Sweets &amp; Bakery App UI</h3>
+            <p data-i18n="w1">Mobile app UI designed solo in Figma for a Human–Computer Interaction course.</p>
+          </article>
+          <article class="work">
+            <a class="thumb" href="https://www.figma.com/design/nIc1JyBWu9OKzMXfiRV0OE/W08_01_WebDesignSystem-style?node-id=0-1" target="_blank" rel="noopener" aria-label="Figma file (opens in a new tab)"><img src="https://bantita-saeko.github.io/Resume/img/zepthor.png" alt="" loading="lazy"></a>
+            <p class="cap">UX/UI · 2025</p>
+            <h3>Responsive UI in Figma</h3>
+            <p data-i18n="w2">Responsive web layouts built with Auto Layout and Constraints.</p>
+          </article>
+          <article class="work">
+            <span class="thumb"><img src="https://bantita-saeko.github.io/Resume/img/SAPV1.png" alt="" loading="lazy"></span>
+            <p class="cap">Low-code · 2025</p>
+            <h3>Student Data App (SAP Build Apps)</h3>
+            <p data-i18n="w3">Student records app: list, search, edit, delete and add records.</p>
+          </article>
+          <article class="work">
+            <a class="thumb" href="https://www.youtube.com/watch?v=0mqs6HtoBB4" target="_blank" rel="noopener" aria-label="Watch on YouTube (opens in a new tab)"><img src="https://bantita-saeko.github.io/Resume/img/Cruel_Carrot.jpg" alt="" loading="lazy"></a>
+            <p class="cap"><span data-i18n="kAnim">Animation</span></p>
+            <h3>Cruel Carrot</h3>
+            <p data-i18n="w4">Character design and voice acting for a graduation animation; art in Procreate, scenes in Adobe Animate.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:square-academic-cap-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sEdu">Education</span></h2>
+        <div class="entry">
+          <div>
+            <h3>Rajabhat Nakhon Pathom University</h3>
+            <p class="org"><span data-i18n="deg1">B.Sc. Information Technology</span> · GPAX <span class="gpa">3.84</span></p>
+          </div>
+          <span class="when">2023 – 2027</span>
+        </div>
+        <div class="entry">
+          <div>
+            <h3>Watdontoom School</h3>
+            <p class="org"><span data-i18n="deg2">Science – Mathematics</span> · GPAX <span class="gpa">3.71</span></p>
+          </div>
+          <span class="when">2020 – 2023</span>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:diploma-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sCert">Certificates</span></h2>
+        <ul class="certs">
+          <li>Strategic Software Testing — Pearson · Coursera<span>2026</span></li>
+          <li>Introduction to SQL — Sololearn<span>2025</span></li>
+          <li><span data-i18n="cTs" style="color:inherit;font-size:inherit;white-space:normal">TypeScript 101 — AvoShift</span><span></span></li>
+        </ul>
+        <p class="cap fs-cap">FutureSkill · 2026</p>
+        <div class="tags">
+          <span class="tag muted" data-i18n="fs1">Into Tech as a QA</span>
+          <span class="tag muted" data-i18n="fs2">QA &amp; Tester Fundamentals</span>
+          <span class="tag muted" data-i18n="fs3">Test Plan, Test Case &amp; Report</span>
+          <span class="tag muted" data-i18n="fs4">Manual Testing &amp; Tools</span>
+          <span class="tag muted" data-i18n="fs5">API &amp; Functional Manual Test</span>
+          <span class="tag muted" data-i18n="fs6">Robot Framework &amp; Selenium</span>
+          <span class="tag muted" data-i18n="fs7">Postman &amp; Newman</span>
+          <span class="tag muted" data-i18n="fs8">Performance Testing with JMeter</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot no-print">
+    <span>© 2026 Bantita Saeko</span>
+    <span><span data-i18n="fIcons">Icons</span>: <a href="https://solar-icons.dev/" target="_blank" rel="noopener">Solar</a> <span data-i18n="fBy">by</span> 480 Design, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <span data-i18n="fFont">Font</span>: <a href="https://fonts.google.com/specimen/Google+Sans" target="_blank" rel="noopener">Google Sans</a></span>
+  </footer>
+</article>
+
+<script>
+// English lives in the HTML; th / zh override by data-i18n key.
+const I18N = {
+  th: {
+    save: "บันทึกเป็น PDF", status: "เปิดรับโอกาสงานด้าน QA", role: "Software Tester / QA ระดับเริ่มต้น", nick: "ชื่อเล่น: อุ้งอิ้ง",
+    location: "นครปฐม, ประเทศไทย", portfolio: "พอร์ตโฟลิโอ",
+    sTesting: "เครื่องมือและทักษะการทดสอบ", cAuto: "การทดสอบอัตโนมัติ", cApi: "การทดสอบ API", cPerf: "การทดสอบประสิทธิภาพ",
+    cProg: "การเขียนโปรแกรมและข้อมูล", cFlow: "เวิร์กโฟลว์และการทำงานร่วมกัน", lv1: "พื้นฐาน", lv2: "เบื้องต้น", lv3: "ปานกลาง",
+    sOther: "เว็บ ดีไซน์ และข้อมูล", cWeb: "เว็บและการเขียนโปรแกรม", cDesign: "ออกแบบและงานสร้างสรรค์", cData: "ข้อมูลและ Low-code",
+    sSoft: "ทักษะด้าน QA",
+    ss1t: "ใส่ใจรายละเอียด", ss1d: "ช่างสังเกตและรอบคอบ ค้นหา Bug และกรณีผิดปกติได้",
+    ss2t: "การคิดวิเคราะห์", ss2d: "วิเคราะห์ Test Scenario และ Boundary Condition ได้อย่างครอบคลุม",
+    ss3t: "การสื่อสารอย่างมีประสิทธิภาพ", ss3d: "สื่อสารรายงานข้อบกพร่องกับทีมพัฒนาได้ชัดเจนและตรงประเด็น",
+    ss4t: "คำนึงถึงผู้ใช้", ss4d: "ทดสอบโดยคำนึงถึงประสบการณ์ใช้งานจริงของผู้ใช้",
+    sProfile: "โปรไฟล์",
+    about: "กำลังมองหาโอกาสทำงานในตำแหน่ง Software Tester / QA ระดับเริ่มต้น มีประสบการณ์ลงมือทดสอบทั้งแบบ Manual และ Automation พร้อมใส่ใจการออกแบบ Test Case วิเคราะห์สถานการณ์ทดสอบ และรายงานข้อบกพร่องอย่างชัดเจน",
+    sExp: "ประสบการณ์", intern: "ฝึกงาน", internOrg: "National Chin-Yi University of Technology · ไต้หวัน", internWhen: "พ.ย. 2026 – ม.ค. 2027",
+    intern1: "โปรเจกต์ตรวจจับวัตถุด้วย YOLOv7", intern2: "ออกแบบโมเดล 3 มิติด้วย Autodesk Fusion และผลิตด้วยเครื่องพิมพ์ 3 มิติ",
+    sQA: "โปรเจกต์และชุดทดสอบ", tWeb: "การทดสอบเว็บ", tApi: "การทดสอบ API", tManual: "การทดสอบแบบ Manual", tPerf: "การทดสอบประสิทธิภาพ", tLoad: "การทดสอบโหลด",
+    q1: "ทดสอบ Regression, Black-box, API และ Load ครอบคลุมผู้สอน ผู้เรียน และผู้ดูแลระบบ รัน CI บน GitHub Actions",
+    q2: "ทดสอบ API ร้านค้าออนไลน์ด้วย Postman collections และ Newman ตรวจ Status Code, Payload และ Edge Case",
+    q3: "ประเมินประสิทธิภาพเว็บด้วย Google Lighthouse พร้อมจัดทำรายงาน",
+    q4: "เขียนสถานการณ์ทดสอบโหลดด้วย YAML และ JavaScript เพื่อวัด Response Time และ Latency",
+    q5: "ทดสอบหน้าสมัครสมาชิกแบบ Keyword-driven ใช้ Test Data จาก YAML พร้อมรายงาน HTML (เวิร์กช็อป FutureSkill)",
+    q6: "Test Case และผลการทดสอบ ส่งมอบสำหรับการประเมินฝึกงานตำแหน่ง QA Tester",
+    sDev: "ผลงานอื่นบน GitHub", kSpecial: "โปรเจกต์พิเศษ", kWebApp: "เว็บแอป", kData: "ข้อมูล", kMini: "มินิโปรเจกต์", kSite: "เว็บไซต์", kCourse: "งานในรายวิชา",
+    d1: "ระบบแจ้งเตือนรายการที่ต้องทำผ่านแอป LINE ทำงานอัตโนมัติด้วย n8n workflow ใช้ Node.js + Express, Firebase Hosting และ MySQL บน Railway",
+    d2: "เว็บ E-Commerce ด้วย PHP มีหน้าดูสินค้า ตะกร้า ชำระเงิน ล็อกอิน และระบบหลังบ้านจัดการสินค้า คำสั่งซื้อ และผู้ใช้ (CRUD)",
+    d3: "แอป To-Do แบบเกมมิฟิเคชัน สะสมตัวละครไข่และลูกไก่ 6 แบบ ดีไซน์สไตล์ Neubrutalism",
+    d4: "แดชบอร์ด Power BI แบบโต้ตอบ วิเคราะห์ประสิทธิภาพการทำงานและความเป็นอยู่ที่ดีในที่ทำงาน",
+    d5: "เว็บแอป Streamlit จำแนกพันธุ์ดอกไอริสด้วยโมเดล K-Nearest Neighbors",
+    d6: "เว็บพอร์ตโฟลิโอ QA หลายภาษา (EN / TH / 中文) รวมโปรเจกต์ ทักษะ และใบรับรอง",
+    d7: "เว็บพอร์ตโฟลิโอเดิม รวบรวมงาน UX/UI งานเว็บ และงานสร้างสรรค์",
+    d8: "งานรายสัปดาห์: HTML, CSS, Bootstrap, ฟอร์ม, Responsive Layout และ PHP กับ MySQL",
+    sDesign: "งานออกแบบและงานสร้างสรรค์", kAnim: "แอนิเมชัน",
+    w1: "ออกแบบ UI แอปมือถือร้านขนมและเบเกอรี่ด้วย Figma ด้วยตัวเอง ในวิชาการออกแบบปฏิสัมพันธ์ระหว่างมนุษย์กับคอมพิวเตอร์",
+    w2: "ออกแบบหน้าเว็บแบบ Responsive ด้วย Auto Layout และ Constraints",
+    w3: "แอปจัดการข้อมูลนักศึกษา: แสดงรายการ ค้นหา แก้ไข ลบ และเพิ่มข้อมูล",
+    w4: "ออกแบบตัวละครและพากย์เสียงให้แอนิเมชันโปรเจกต์จบ วาดใน Procreate และประกอบฉากใน Adobe Animate",
+    sEdu: "การศึกษา", deg1: "วิทยาศาสตรบัณฑิต สาขาเทคโนโลยีสารสนเทศ", deg2: "วิทย์–คณิต",
+    sCert: "ใบรับรอง", cTs: "TypeScript 101: พื้นฐานแน่น พร้อมลุยโปรเจกต์จริง — AvoShift",
+    fs1: "ก้าวสู่โลกของเทคโนโลยีด้วยการเป็น QA", fs2: "ความรู้พื้นฐานสำหรับ QA และ Tester", fs3: "การวางแผน Test Plan, Test Case และ Test Report",
+    fs4: "Manual Testing และเครื่องมือจัดการ Test", fs5: "Workshop API และ Functional Manual Test", fs6: "ทดสอบเว็บด้วย Robot Framework และ Selenium",
+    fs7: "ทดสอบ API อัตโนมัติด้วย Postman และ Newman", fs8: "Performance Testing ด้วย JMeter",
+    fIcons: "ไอคอน", fBy: "โดย", fFont: "ฟอนต์"
+  },
+  zh: {
+    save: "儲存為 PDF", status: "開放 QA 工作機會", role: "初階軟體測試工程師 | QA", nick: "暱稱：晶瑩",
+    location: "泰國佛統府", portfolio: "作品集",
+    sTesting: "測試工具與技能", cAuto: "自動化測試", cApi: "API 測試", cPerf: "效能測試",
+    cProg: "程式設計與資料", cFlow: "工作流程與協作", lv1: "初階", lv2: "基礎", lv3: "中階",
+    sOther: "網頁、設計與資料", cWeb: "網頁與程式設計", cDesign: "設計與創作", cData: "資料與低程式碼",
+    sSoft: "QA 軟實力",
+    ss1t: "注重細節", ss1d: "細心觀察，找出錯誤與異常情況。",
+    ss2t: "分析思維", ss2d: "全面分析測試情境與邊界條件。",
+    ss3t: "有效溝通", ss3d: "向開發團隊清楚傳達可執行的缺陷報告。",
+    ss4t: "以使用者為中心", ss4d: "測試時重視真實使用者體驗。",
+    sProfile: "個人簡介",
+    about: "正在尋找初階 Software Tester / QA 工作機會，具備手動與自動化測試的實作經驗，重視測試案例設計、情境分析、清楚的缺陷回報，以及使用者體驗。",
+    sExp: "經歷", intern: "實習", internOrg: "國立勤益科技大學 · 台灣", internWhen: "2026年11月 – 2027年1月",
+    intern1: "YOLOv7 物件偵測專案。", intern2: "使用 Autodesk Fusion 設計 3D 模型，並以 3D 列印機製作。",
+    sQA: "專案與測試套件", tWeb: "網站測試", tApi: "API 測試", tManual: "手動測試", tPerf: "效能測試", tLoad: "負載測試",
+    q1: "針對教師、學生與管理員流程進行回歸、黑箱、API 與負載測試，並以 GitHub Actions 執行 CI。",
+    q2: "使用 Postman collections 與 Newman 測試線上商店 API：狀態碼、資料內容與邊界情況。",
+    q3: "使用 Google Lighthouse 進行效能評估並撰寫報告。",
+    q4: "以 YAML 與 JavaScript 撰寫負載情境，量測回應時間與延遲。",
+    q5: "以關鍵字驅動方式測試註冊頁面，使用 YAML 測試資料並產出 HTML 報告（FutureSkill 工作坊）。",
+    q6: "為 QA 測試實習評估交付的測試案例與測試結果。",
+    sDev: "GitHub 上的其他作品", kSpecial: "專題", kWebApp: "網頁應用", kData: "資料", kMini: "小型專案", kSite: "網站", kCourse: "課程作業",
+    d1: "透過 LINE 傳送待辦提醒，以 n8n 工作流程自動化。使用 Node.js + Express、Firebase Hosting 與 Railway 上的 MySQL。",
+    d2: "以 PHP 開發的電商網站：商品瀏覽、購物車、結帳、登入，以及管理商品、訂單與使用者的後台（CRUD）。",
+    d3: "遊戲化待辦清單，可收集 6 種蛋與小雞角色，採 Neubrutalism 風格。",
+    d4: "互動式 Power BI 儀表板，分析職場生產力與身心健康。",
+    d5: "使用 K 最近鄰模型分類鳶尾花的 Streamlit 應用程式。",
+    d6: "多語言 QA 作品集網站（EN / TH / 中文），收錄專案、技能與證書。",
+    d7: "早期作品集網站，展示 UX/UI、網頁與創作作品。",
+    d8: "每週實作：HTML、CSS、Bootstrap、表單、響應式版面，以及 PHP 搭配 MySQL。",
+    sDesign: "設計與創作作品", kAnim: "動畫",
+    w1: "為人機互動設計課程，獨立以 Figma 設計甜點烘焙行動 App 介面。",
+    w2: "使用 Auto Layout 與 Constraints 設計響應式網頁版面。",
+    w3: "學生資料管理 App：列表、搜尋、編輯、刪除與新增資料。",
+    w4: "為畢業動畫專題擔任角色設計與配音；以 Procreate 繪製、Adobe Animate 組合場景。",
+    sEdu: "學歷", deg1: "資訊科技 理學士", deg2: "自然科學－數學",
+    sCert: "證書", cTs: "TypeScript 101 — AvoShift",
+    fs1: "以 QA 身分踏入科技世界", fs2: "QA 與測試人員基礎知識", fs3: "Test Plan、測試案例與測試報告",
+    fs4: "手動測試與測試管理工具", fs5: "API 與功能手動測試工作坊", fs6: "以 Robot Framework 與 Selenium 測試網頁",
+    fs7: "以 Postman 與 Newman 自動化 API 測試", fs8: "以 JMeter 進行效能測試",
+    fIcons: "圖示", fBy: "作者", fFont: "字型"
+  }
+};
+const HTML_LANG = { en: "en", th: "th", zh: "zh-Hant" };
+const nodes = document.querySelectorAll("[data-i18n]");
+nodes.forEach(el => { el.dataset.en = el.innerHTML; });
+
+function setLang(lang) {
+  if (!HTML_LANG[lang]) lang = "en";
+  const dict = I18N[lang] || {};
+  nodes.forEach(el => {
+    const key = el.dataset.i18n;
+    if (lang !== "en" && !(key in dict)) console.warn(`[i18n] missing ${lang}.${key}`);
+    el.innerHTML = lang === "en" ? el.dataset.en : (dict[key] ?? el.dataset.en);
+  });
+  document.documentElement.lang = HTML_LANG[lang];
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("lang", lang); } catch {}
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = null; try { saved = localStorage.getItem("lang"); } catch {}
+setLang(new URLSearchParams(location.search).get("lang") || saved || "en");
+</script>
+</body>
+</html>
