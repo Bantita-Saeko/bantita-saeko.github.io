@@ -122,7 +122,7 @@ aside .sec-title::after { display: none; }
 .gpa { font-weight: 600; color: var(--text-primary); }
 
 /* Project cards */
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; grid-auto-flow: dense; }
 .proj { background: var(--bg-muted-fade); border-radius: var(--r-card); padding: 14px 16px 18px; display: flex; flex-direction: column; }
 .proj h3, .work h3 { font-size: 16px; line-height: 22px; font-weight: 600; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .proj h3 a, .work h3 a { display: inline-flex; color: var(--text-secondary); font-size: 17px; padding-top: 2px; }
@@ -134,12 +134,55 @@ a.tag:hover { background: var(--bg-muted-2); }
 .tag.muted { background: var(--bg-muted); }
 .fs-cap { margin: 12px 0 8px; }
 
+/* Certificate gallery (web); the PDF keeps the compact text list */
+.cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 14px; }
+.cert { display: flex; flex-direction: column; gap: 2px; }
+.cert-img { display: block; aspect-ratio: 1.414; border-radius: var(--r-md); overflow: hidden; background: var(--bg-muted); box-shadow: var(--shadow-xs); margin-bottom: 8px; }
+.cert-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s var(--ease); }
+.cert:hover .cert-img img { transform: scale(1.04); }
+.cert-title { font-size: 13.5px; line-height: 19px; font-weight: 500; }
+.cert-meta { font-size: 12px; line-height: 16px; color: var(--text-tertiary); }
+@media screen { .print-only { display: none; } }
+
+/* Lightbox (native dialog: Esc + focus trap for free) */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; margin: 0; overflow: hidden; }
+.lightbox[open] { display: grid; place-items: center; animation: lb-in .3s var(--ease); }
+.lightbox::backdrop { background: rgba(23,23,23,.82); backdrop-filter: blur(6px); }
+@keyframes lb-in { from { opacity: 0; transform: scale(.97); } }
+.lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 90vw; }
+.lightbox img { max-width: 90vw; max-height: 80vh; border-radius: var(--r-card); box-shadow: var(--shadow-lg); background: #fff; display: block; }
+.lightbox figcaption { color: #fff; font-size: 14px; text-align: center; }
+.lightbox figcaption span { color: var(--text-on-dark-muted, #9CA3AF); }
+.lb-btn { position: fixed; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--text-primary); box-shadow: var(--shadow-sm); cursor: pointer; font-size: 22px; transition: background .15s var(--ease), transform .15s var(--ease); }
+.lb-btn:hover { background: var(--bg-muted); }
+.lb-btn:active { transform: scale(.98); }
+.lb-btn[hidden] { display: none; }
+.lb-close { top: 20px; right: 20px; }
+.lb-prev { left: 20px; top: 50%; margin-top: -22px; }
+.lb-next { right: 20px; top: 50%; margin-top: -22px; }
+.lightbox .lb-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 /* Design work cards (photos bring the color) */
 .work { display: flex; flex-direction: column; }
 .work .thumb { display: block; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--bg-muted); margin-bottom: 10px; }
 .work .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s var(--ease); }
 .work a.thumb:hover img { transform: scale(1.03); }
 .work p:not(.cap) { margin-bottom: 0; }
+.proj .thumb { display: block; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: #fff; margin-bottom: 10px; }
+.proj .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proj.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 18px; }
+.proj.wide > * { grid-column: 2; }
+.proj.wide .thumb { grid-column: 1; grid-row: 1 / -1; margin: 0; align-self: center; }
+.tag.link { background: var(--text-primary); color: #fff; }
+.tag.link:hover { background: var(--btn-primary-bg); }
+
+/* Internship photo strip (web only) */
+.gallery { grid-column: 1 / -1; margin-top: 12px; }
+.gallery .cap { margin: 10px 0 6px; }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.shot { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: var(--bg-muted); }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s var(--ease); }
+.shot:hover img { transform: scale(1.04); }
 
 /* Certificates */
 .certs { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
@@ -158,6 +201,9 @@ a.tag:hover { background: var(--bg-muted-2); }
   h1 { font-size: 36px; line-height: 44px; }
   .doodle { display: none; }
   .grid, .cards, .certs { grid-template-columns: 1fr; }
+  .cert-grid, .shots { grid-template-columns: 1fr 1fr; }
+  .proj.wide { display: flex; }
+  .proj.wide .thumb { margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .page { animation: none; } }
 /* PDF: the compact one-page A4 version (screen-only extras hidden, original small sizes) */
@@ -165,7 +211,8 @@ a.tag:hover { background: var(--bg-muted-2); }
   @page { size: A4; margin: 0; }
   body { padding: 0; font-size: 12px; line-height: 1.45; }
   .page { width: 210mm; height: 297mm; overflow: hidden; padding: 8mm 11mm 6mm; animation: none; }
-  .toolbar, .no-print { display: none !important; }
+  .toolbar, .no-print, .lightbox { display: none !important; }
+  .proj.wide { grid-column: auto; display: flex; }
   .hero { gap: 20px; padding: 0 0 10px; }
   .hero::before { top: -8mm; right: -11mm; bottom: 0; left: auto; width: 62%; background-size: 14px 14px; -webkit-mask-image: radial-gradient(ellipse at 75% 35%, #000 0%, transparent 68%); mask-image: radial-gradient(ellipse at 75% 35%, #000 0%, transparent 68%); }
   .avatar img { width: 80px; height: 80px; }
@@ -337,6 +384,21 @@ a.tag:hover { background: var(--bg-muted-2); }
             <li data-i18n="intern1">YOLOv7 object-detection project.</li>
             <li data-i18n="intern2">3D modeling in Autodesk Fusion, produced with a 3D printer.</li>
           </ul>
+          <div class="gallery no-print">
+            <p class="cap" data-i18n="gYolo">YOLOv7 Project</p>
+            <div class="shots">
+              <a class="shot" href="img/internship/full/YOLOV7_1.jpg" target="_blank" rel="noopener" aria-label="YOLOv7 photo 1 — view larger"><img src="img/internship/YOLOV7_1.jpg" alt="" loading="lazy"></a>
+              <a class="shot" href="img/internship/full/YOLOV7_2.jpg" target="_blank" rel="noopener" aria-label="YOLOv7 photo 2 — view larger"><img src="img/internship/YOLOV7_2.jpg" alt="" loading="lazy"></a>
+              <a class="shot" href="img/internship/full/YOLOV7_3.jpg" target="_blank" rel="noopener" aria-label="YOLOv7 photo 3 — view larger"><img src="img/internship/YOLOV7_3.jpg" alt="" loading="lazy"></a>
+            </div>
+            <p class="cap" data-i18n="gFusion">3D Modeling &amp; Printing</p>
+            <div class="shots">
+              <a class="shot" href="img/internship/full/3DModel_1.jpg" target="_blank" rel="noopener" aria-label="3D model photo 1 — view larger"><img src="img/internship/3DModel_1.jpg" alt="" loading="lazy"></a>
+              <a class="shot" href="img/internship/full/3DModel_2.jpg" target="_blank" rel="noopener" aria-label="3D model photo 2 — view larger"><img src="img/internship/3DModel_2.jpg" alt="" loading="lazy"></a>
+              <a class="shot" href="img/internship/full/3DModel_3.jpg" target="_blank" rel="noopener" aria-label="3D model photo 3 — view larger"><img src="img/internship/3DModel_3.jpg" alt="" loading="lazy"></a>
+              <a class="shot" href="img/internship/full/3DModel_4.jpg" target="_blank" rel="noopener" aria-label="3D model photo 4 — view larger"><img src="img/internship/3DModel_4.jpg" alt="" loading="lazy"></a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -347,13 +409,14 @@ a.tag:hover { background: var(--bg-muted-2); }
             <p class="cap" data-i18n="tWeb">Web Testing</p>
             <h3>Gamification Classroom Automation <a href="https://github.com/Bantita-Saeko/gamification-test-automation" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><iconify-icon icon="solar:arrow-right-up-bold" aria-hidden="true"></iconify-icon></a></h3>
             <p data-i18n="q1">Regression, black-box, API and load tests for teacher, student and admin flows. CI on GitHub Actions.</p>
-            <div class="tags"><span class="tag">Robot Framework</span><span class="tag">Selenium</span><span class="tag">Python</span><span class="tag">GitHub Actions</span></div>
+            <div class="tags"><span class="tag">Robot Framework</span><span class="tag">Selenium</span><span class="tag">Python</span><span class="tag">GitHub Actions</span><a class="tag link no-print" href="https://dev.ikmcw.xyz" target="_blank" rel="noopener"><span data-i18n="live">Live site</span> ↗</a></div>
           </article>
-          <article class="proj">
+          <article class="proj wide">
+            <span class="thumb no-print"><img src="img/work/api-testing-mockup.png" alt="" loading="lazy"></span>
             <p class="cap" data-i18n="tApi">API Testing</p>
             <h3>Online Shop REST API Testing</h3>
             <p data-i18n="q2">Postman collections run with Newman: status codes, payloads and edge cases.</p>
-            <div class="tags"><span class="tag">Postman</span><span class="tag">Newman</span><span class="tag">REST API</span></div>
+            <div class="tags"><span class="tag">Postman</span><span class="tag">Newman</span><span class="tag">REST API</span><a class="tag link no-print" href="https://app-616293a4-6eae-4ee5-936c-e39729027bdd.cleverapps.io/" target="_blank" rel="noopener"><span data-i18n="live">Live site</span> ↗</a></div>
           </article>
           <article class="proj no-print">
             <p class="cap" data-i18n="tWeb">Web Testing</p>
@@ -440,25 +503,25 @@ a.tag:hover { background: var(--bg-muted-2); }
         <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:pen-new-round-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sDesign">Design &amp; Creative Work</span></h2>
         <div class="cards">
           <article class="work">
-            <a class="thumb" href="https://www.figma.com/proto/3EBS1wgC4d5uTqziBfCpyC/MiniProject-Coffee2-Shop?page-id=0%3A1&amp;node-id=29-125&amp;starting-point-node-id=29%3A98" target="_blank" rel="noopener" aria-label="Figma prototype (opens in a new tab)"><img src="https://bantita-saeko.github.io/Resume/img/App.png" alt="" loading="lazy"></a>
+            <a class="thumb" href="https://www.figma.com/proto/3EBS1wgC4d5uTqziBfCpyC/MiniProject-Coffee2-Shop?page-id=0%3A1&amp;node-id=29-125&amp;starting-point-node-id=29%3A98" target="_blank" rel="noopener" aria-label="Figma prototype (opens in a new tab)"><img src="img/work/bakery-app.png" alt="" loading="lazy"></a>
             <p class="cap">UX/UI · 2025</p>
             <h3>Sweets &amp; Bakery App UI</h3>
             <p data-i18n="w1">Mobile app UI designed solo in Figma for a Human–Computer Interaction course.</p>
           </article>
           <article class="work">
-            <a class="thumb" href="https://www.figma.com/design/nIc1JyBWu9OKzMXfiRV0OE/W08_01_WebDesignSystem-style?node-id=0-1" target="_blank" rel="noopener" aria-label="Figma file (opens in a new tab)"><img src="https://bantita-saeko.github.io/Resume/img/zepthor.png" alt="" loading="lazy"></a>
+            <a class="thumb" href="https://www.figma.com/design/nIc1JyBWu9OKzMXfiRV0OE/W08_01_WebDesignSystem-style?node-id=0-1" target="_blank" rel="noopener" aria-label="Figma file (opens in a new tab)"><img src="img/work/responsive-ui.png" alt="" loading="lazy"></a>
             <p class="cap">UX/UI · 2025</p>
             <h3>Responsive UI in Figma</h3>
             <p data-i18n="w2">Responsive web layouts built with Auto Layout and Constraints.</p>
           </article>
           <article class="work">
-            <span class="thumb"><img src="https://bantita-saeko.github.io/Resume/img/SAPV1.png" alt="" loading="lazy"></span>
+            <span class="thumb"><img src="img/work/sap-build-apps.png" alt="" loading="lazy"></span>
             <p class="cap">Low-code · 2025</p>
             <h3>Student Data App (SAP Build Apps)</h3>
             <p data-i18n="w3">Student records app: list, search, edit, delete and add records.</p>
           </article>
           <article class="work">
-            <a class="thumb" href="https://www.youtube.com/watch?v=0mqs6HtoBB4" target="_blank" rel="noopener" aria-label="Watch on YouTube (opens in a new tab)"><img src="https://bantita-saeko.github.io/Resume/img/Cruel_Carrot.jpg" alt="" loading="lazy"></a>
+            <a class="thumb" href="https://www.youtube.com/watch?v=0mqs6HtoBB4" target="_blank" rel="noopener" aria-label="Watch on YouTube (opens in a new tab)"><img src="img/work/cruel-carrot.jpg" alt="" loading="lazy"></a>
             <p class="cap"><span data-i18n="kAnim">Animation</span></p>
             <h3>Cruel Carrot</h3>
             <p data-i18n="w4">Character design and voice acting for a graduation animation; art in Procreate, scenes in Adobe Animate.</p>
@@ -486,10 +549,52 @@ a.tag:hover { background: var(--bg-muted-2); }
 
       <section class="sec">
         <h2 class="sec-title"><span class="ico"><iconify-icon icon="solar:diploma-bold" aria-hidden="true"></iconify-icon></span><span data-i18n="sCert">Certificates</span></h2>
+        <div class="cert-grid no-print">
+          <a class="cert" href="img/certs/full/coursera_01.jpg" target="_blank" rel="noopener" aria-label="Strategic Software Testing — Pearson · Coursera — view larger">
+            <span class="cert-img"><img src="img/certs/coursera_01.jpg" alt="" loading="lazy"></span>
+            <span class="cert-title">Strategic Software Testing</span>
+            <span class="cert-meta">Pearson · Coursera · 2026</span>
+          </a>
+          <a class="cert" href="img/certs/full/certificates_1.jpg" target="_blank" rel="noopener" aria-label="Into Tech as a QA — FutureSkill — view larger">
+            <span class="cert-img"><img src="img/certs/certificates_1.jpg" alt="" loading="lazy"></span>
+            <span class="cert-title" data-i18n="fs1">Into Tech as a QA</span>
+            <span class="cert-meta">FutureSkill · 2026</span>
+          </a>
+          <a class="cert" href="img/certs/full/certificates_2.jpg" target="_blank" rel="noopener" aria-label="QA & Tester Fundamentals — FutureSkill — view larger">
+            <span class="cert-img"><img src="img/certs/certificates_2.jpg" alt="" loading="lazy"></span>
+            <span class="cert-title" data-i18n="fs2">QA &amp; Tester Fundamentals</span>
+            <span class="cert-meta">FutureSkill · 2026</span>
+          </a>
+          <a class="cert" href="img/certs/full/certificates_3.jpg" target="_blank" rel="noopener" aria-label="API & Functional Manual Test — FutureSkill — view larger">
+            <span class="cert-img"><img src="img/certs/certificates_3.jpg" alt="" loading="lazy"></span>
+            <span class="cert-title" data-i18n="fs5">API &amp; Functional Manual Test</span>
+            <span class="cert-meta">FutureSkill · 2026</span>
+          </a>
+          <a class="cert" href="img/certs/full/certificates_6.jpg" target="_blank" rel="noopener" aria-label="Robot Framework & Selenium — FutureSkill — view larger">
+            <span class="cert-img"><img src="img/certs/certificates_6.jpg" alt="" loading="lazy"></span>
+            <span class="cert-title" data-i18n="fs6">Robot Framework &amp; Selenium</span>
+            <span class="cert-meta">FutureSkill · 2026</span>
+          </a>
+          <a class="cert" href="img/certs/full/certificates_4.jpg" target="_blank" rel="noopener" aria-label="Test Plan, Test Case & Report — FutureSkill — view larger">
+            <span class="cert-img"><img src="img/certs/certificates_4.jpg" alt="" loading="lazy"></span>
+            <span class="cert-title" data-i18n="fs3">Test Plan, Test Case &amp; Report</span>
+            <span class="cert-meta">FutureSkill · 2026</span>
+          </a>
+          <a class="cert" href="img/certs/full/certificates_5.jpg" target="_blank" rel="noopener" aria-label="Manual Testing & Tools — FutureSkill — view larger">
+            <span class="cert-img"><img src="img/certs/certificates_5.jpg" alt="" loading="lazy"></span>
+            <span class="cert-title" data-i18n="fs4">Manual Testing &amp; Tools</span>
+            <span class="cert-meta">FutureSkill · 2026</span>
+          </a>
+          <a class="cert" href="img/certs/full/sololearn_01.jpg" target="_blank" rel="noopener" aria-label="Introduction to SQL — Sololearn — view larger">
+            <span class="cert-img"><img src="img/certs/sololearn_01.jpg" alt="" loading="lazy"></span>
+            <span class="cert-title">Introduction to SQL</span>
+            <span class="cert-meta">Sololearn · 2025</span>
+          </a>
+        </div>
+        <div class="print-only">
         <ul class="certs">
           <li>Strategic Software Testing — Pearson · Coursera<span>2026</span></li>
           <li>Introduction to SQL — Sololearn<span>2025</span></li>
-          <li><span data-i18n="cTs" style="color:inherit;font-size:inherit;white-space:normal">TypeScript 101 — AvoShift</span><span></span></li>
         </ul>
         <p class="cap fs-cap">FutureSkill · 2026</p>
         <div class="tags">
@@ -499,8 +604,7 @@ a.tag:hover { background: var(--bg-muted-2); }
           <span class="tag muted" data-i18n="fs4">Manual Testing &amp; Tools</span>
           <span class="tag muted" data-i18n="fs5">API &amp; Functional Manual Test</span>
           <span class="tag muted" data-i18n="fs6">Robot Framework &amp; Selenium</span>
-          <span class="tag muted" data-i18n="fs7">Postman &amp; Newman</span>
-          <span class="tag muted" data-i18n="fs8">Performance Testing with JMeter</span>
+        </div>
         </div>
       </section>
     </main>
@@ -512,7 +616,46 @@ a.tag:hover { background: var(--bg-muted-2); }
   </footer>
 </article>
 
+<dialog class="lightbox" aria-label="Image preview">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous image"><iconify-icon icon="solar:alt-arrow-left-bold" aria-hidden="true"></iconify-icon></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next image"><iconify-icon icon="solar:alt-arrow-right-bold" aria-hidden="true"></iconify-icon></button>
+  <button class="lb-btn lb-close" type="button" aria-label="Close" autofocus><iconify-icon icon="solar:close-circle-bold" aria-hidden="true"></iconify-icon></button>
+</dialog>
+
 <script>
+// Lightbox: certificate and internship photos open large; ‹ › move within the same group.
+const lb = document.querySelector(".lightbox"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption");
+const [lbPrev, lbNext] = [lb.querySelector(".lb-prev"), lb.querySelector(".lb-next")];
+let group = [], idx = 0;
+function lbShow(i) {
+  idx = (i + group.length) % group.length;
+  const a = group[idx], title = a.querySelector(".cert-title");
+  lbImg.src = a.href;
+  const label = title ? title.textContent : a.parentElement.previousElementSibling?.textContent || "";
+  const meta = title ? a.querySelector(".cert-meta").textContent : `${idx + 1} / ${group.length}`;
+  lbCap.innerHTML = "";
+  lbCap.append(label + " · ", Object.assign(document.createElement("span"), { textContent: meta }));
+  lbPrev.hidden = lbNext.hidden = group.length < 2;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.cert, a.shot");
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // modified clicks still open a tab
+  e.preventDefault();
+  group = [...a.parentElement.querySelectorAll(":scope > a")];
+  lbShow(group.indexOf(a));
+  lb.showModal();
+});
+lbPrev.addEventListener("click", () => lbShow(idx - 1));
+lbNext.addEventListener("click", () => lbShow(idx + 1));
+lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb || e.target.tagName === "FIGURE") lb.close(); });
+lb.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") lbShow(idx - 1);
+  if (e.key === "ArrowRight") lbShow(idx + 1);
+});
+lb.addEventListener("close", () => { lbImg.removeAttribute("src"); });
+
 // English lives in the HTML; th / zh override by data-i18n key.
 const I18N = {
   th: {
@@ -552,10 +695,10 @@ const I18N = {
     w3: "แอปจัดการข้อมูลนักศึกษา: แสดงรายการ ค้นหา แก้ไข ลบ และเพิ่มข้อมูล",
     w4: "ออกแบบตัวละครและพากย์เสียงให้แอนิเมชันโปรเจกต์จบ วาดใน Procreate และประกอบฉากใน Adobe Animate",
     sEdu: "การศึกษา", deg1: "วิทยาศาสตรบัณฑิต สาขาเทคโนโลยีสารสนเทศ", deg2: "วิทย์–คณิต",
-    sCert: "ใบรับรอง", cTs: "TypeScript 101: พื้นฐานแน่น พร้อมลุยโปรเจกต์จริง — AvoShift",
+    sCert: "ใบรับรอง",
     fs1: "ก้าวสู่โลกของเทคโนโลยีด้วยการเป็น QA", fs2: "ความรู้พื้นฐานสำหรับ QA และ Tester", fs3: "การวางแผน Test Plan, Test Case และ Test Report",
     fs4: "Manual Testing และเครื่องมือจัดการ Test", fs5: "Workshop API และ Functional Manual Test", fs6: "ทดสอบเว็บด้วย Robot Framework และ Selenium",
-    fs7: "ทดสอบ API อัตโนมัติด้วย Postman และ Newman", fs8: "Performance Testing ด้วย JMeter",
+    gYolo: "โปรเจกต์ YOLOv7", gFusion: "การออกแบบและพิมพ์โมเดล 3 มิติ", live: "เว็บจริง",
     fIcons: "ไอคอน", fBy: "โดย", fFont: "ฟอนต์"
   },
   zh: {
@@ -595,10 +738,10 @@ const I18N = {
     w3: "學生資料管理 App：列表、搜尋、編輯、刪除與新增資料。",
     w4: "為畢業動畫專題擔任角色設計與配音；以 Procreate 繪製、Adobe Animate 組合場景。",
     sEdu: "學歷", deg1: "資訊科技 理學士", deg2: "自然科學－數學",
-    sCert: "證書", cTs: "TypeScript 101 — AvoShift",
+    sCert: "證書",
     fs1: "以 QA 身分踏入科技世界", fs2: "QA 與測試人員基礎知識", fs3: "Test Plan、測試案例與測試報告",
     fs4: "手動測試與測試管理工具", fs5: "API 與功能手動測試工作坊", fs6: "以 Robot Framework 與 Selenium 測試網頁",
-    fs7: "以 Postman 與 Newman 自動化 API 測試", fs8: "以 JMeter 進行效能測試",
+    gYolo: "YOLOv7 專案", gFusion: "3D 建模與列印", live: "線上網站",
     fIcons: "圖示", fBy: "作者", fFont: "字型"
   }
 };
